@@ -1,0 +1,23 @@
+[Unit]
+Description=Optimus Supervisor Service
+After=network.target optimus-temp-monitor.service
+Wants=optimus-temp-monitor.service
+
+[Service]
+Type=simple
+User=acp
+WorkingDirectory=/home/acp/work/optimus_service
+ExecStart=/usr/bin/python3 /home/acp/work/optimus_service/supervisor.py
+Restart=always
+RestartSec=5
+
+# Create runtime directory
+RuntimeDirectory=optimus
+RuntimeDirectoryMode=0755
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

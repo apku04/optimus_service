@@ -1,0 +1,26 @@
+{
+  "check_interval": 2,
+  "service_timeout": 10,
+  "log_file": "/var/log/optimus_service/supervisor.log",
+  "status_file": "/var/run/optimus/supervisor_status.json",
+  "oled": {
+    "enabled": true,
+    "mux_channel": 2,
+    "addresses": ["0x3D", "0x3C"],
+    "rotation_interval": 5
+  },
+  "led": {
+    "enabled": false,
+    "pin": 17,
+    "type": "rgb"
+  },
+  "buzzer": {
+    "enabled": false,
+    "pin": 27,
+    "patterns": {
+      "critical": [0.1, 0.1, 0.1, 0.1, 0.5],
+      "error": [0.5, 0.5],
+      "warning": [1.0, 2.0]
+    }
+  }
+}

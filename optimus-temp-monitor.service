@@ -1,0 +1,19 @@
+[Unit]
+Description=Optimus Temperature Monitoring Service
+After=network.target klipper.service moonraker.service
+Requires=klipper.service moonraker.service
+
+[Service]
+Type=simple
+User=acp
+WorkingDirectory=/home/acp/work/optimus_service
+ExecStart=/usr/bin/python3 /home/acp/work/optimus_service/temp_monitor.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
